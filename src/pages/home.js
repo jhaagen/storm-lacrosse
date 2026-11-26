@@ -5,7 +5,7 @@ import Eyebrow from '../components/Eyebrow';
 import Section from '../components/Section';
 import RegisterBlock from '../components/RegisterBlock';
 import { ArrowIcon, BoltIcon } from '../components/Icons';
-import { areaTeams, fees, links, photos, practices, teams } from '../data/season';
+import { areaTeams, callOut, fees, links, photos, practices, teams } from '../data/season';
 
 const BAND_ITEMS = ['Grades 3–8', '10U · 12U · 14U', 'No experience needed', 'Travel team'];
 
@@ -49,6 +49,40 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {callOut && (
+        <Section tone="green" className="call-out" aria-labelledby="call-out-title">
+          <div className="row call-out__row">
+            <div className="col">
+              <Eyebrow>Call-out night · {callOut.shortDate}</Eyebrow>
+              <h2 id="call-out-title" className="display h2-section">
+                <span className="line">Meet the</span>{' '}
+                <span className="line">coaches.</span>
+              </h2>
+              <p className="call-out__copy">
+                Drop in any time between {callOut.time} to meet the Storm coaches and get your questions answered. No sign-up needed, and new families are welcome.
+              </p>
+            </div>
+            <dl className="col call-out__facts">
+              <div>
+                <dt>When</dt>
+                <dd>{callOut.date}<br />{callOut.time}</dd>
+              </div>
+              <div>
+                <dt>Where</dt>
+                <dd>
+                  {callOut.where}<br />{callOut.street}<br />
+                  <a href={callOut.mapUrl} className="text-link">Get directions <ArrowIcon /></a>
+                </dd>
+              </div>
+              <div>
+                <dt>Format</dt>
+                <dd>Drop-in, come and go</dd>
+              </div>
+            </dl>
+          </div>
+        </Section>
+      )}
 
       <div className="band-wrap">
         <ul className="plain-list band">

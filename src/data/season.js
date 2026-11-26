@@ -62,6 +62,16 @@ export const practices = {
   },
 };
 
+// Call-out night. Set to null once it has passed and the Home section disappears.
+export const callOut = {
+  date: 'Monday, November 30',
+  shortDate: 'Nov 30',
+  time: '6:00–7:30 PM',
+  where: 'PSM Empowered',
+  street: 'Lima Road, Fort Wayne',
+  mapUrl: practices.winter.mapUrl,
+};
+
 export const areaTeams = {
   highSchool: [
     { name: 'Homestead', url: 'https://homesteadlax.com/' },
