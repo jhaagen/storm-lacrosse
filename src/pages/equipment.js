@@ -3,7 +3,7 @@ import Eyebrow from '../components/Eyebrow';
 import PageHero from '../components/PageHero';
 import Section from '../components/Section';
 import { ArrowIcon, BoltIcon } from '../components/Icons';
-import { vendors } from '../data/season';
+import { vendors, sizeCharts, sizeChartPdf } from '../data/season';
 
 const CHECKLIST = [
   { name: 'Helmet', note: 'Must fit properly' },
@@ -70,6 +70,44 @@ function Equipment() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section className="sizes" aria-labelledby="sizes-title">
+        <Eyebrow>Uniforms</Eyebrow>
+        <h2 id="sizes-title" className="display h2-section">Size chart</h2>
+        <p className="sizes__lead">
+          All measurements are in inches.{' '}
+          <a className="sizes__download" href={sizeChartPdf.href}>
+            Download the size chart (PDF, {sizeChartPdf.size})
+          </a>
+        </p>
+        {sizeCharts.map((chart) => (
+          <div key={chart.id} className="sizes__chart">
+            <h3 id={`size-${chart.id}`} className="sizes__name">{chart.name}</h3>
+            <div className="sizes__region" role="region" aria-labelledby={`size-${chart.id}`} tabIndex="0">
+              <table className="sizes__table">
+                <thead>
+                  <tr>
+                    <td />
+                    {chart.sizes.map((size) => (
+                      <th key={size} scope="col">{size}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {chart.rows.map((row) => (
+                    <tr key={row.label}>
+                      <th scope="row">{row.label}</th>
+                      {row.values.map((value, index) => (
+                        <td key={chart.sizes[index]}>{value}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
       </Section>
 
       <Section tone="paper" angle="top" className="care">

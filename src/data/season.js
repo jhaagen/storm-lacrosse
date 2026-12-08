@@ -100,3 +100,38 @@ export const contact = {
 // Home photo strip. The section renders only when all three exist, each with alt text:
 // { src: '/assets/...', alt: '...' } for practice drill, team huddle, goal celebration.
 export const photos = [];
+
+// Uniform size chart. Measurements in inches, from FW Storm Size Chart Basics (Google Sheets).
+// The PDF in public/assets is the download; these tables are the accessible on-page version.
+export const sizeChartPdf = { href: '/assets/storm-size-chart.pdf', size: '27 KB' };
+
+export const sizeCharts = [
+  {
+    id: 'reversible',
+    name: 'Reversible jersey',
+    sizes: ['YS/M', 'YL/XL', 'S/M', 'L/XL', 'XXL'],
+    rows: [
+      { label: 'Length', values: ['21', '22', '24', '25', '27'] },
+      { label: 'Chest', values: ['18.5', '20', '21.5', '22.5', '23.5'] },
+    ],
+  },
+  {
+    id: 'shorts',
+    name: 'Shorts',
+    sizes: ['YXS', 'YS', 'YM', 'YL', 'YXL', 'S', 'M', 'L', 'XL', 'XXL'],
+    rows: [
+      { label: 'Length (outseam)', values: ['13.5', '14.25', '15', '15.75', '16.5', '17', '18', '19', '20', '20.5'] },
+      { label: 'Fits waist size', values: ['22–23', '23–25', '25–27', '27–28', '28–30', '30–32', '32–34', '34–36', '36–38', '40–42'] },
+      { label: 'Half waist, relaxed', values: ['10', '10.5', '11', '11.5', '12', '12.5', '13', '13.5', '14', '14.5'] },
+    ],
+  },
+  {
+    id: 'shooter',
+    name: 'Shooter shirt',
+    sizes: ['YS', 'YM', 'YL', 'YXL', 'S', 'M', 'L', 'XL', 'XXL'],
+    rows: [
+      { label: 'Length', values: ['22', '24', '25.5', '27', '28', '29', '30', '31', '32'] },
+      { label: 'Chest', values: ['15', '16', '17', '18', '19', '20', '21.5', '23', '24.5'] },
+    ],
+  },
+];
